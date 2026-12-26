@@ -1,6 +1,6 @@
 /* Offline cache. Bump VERSION whenever app files change so phones pick up the update. */
-const VERSION = "cogitator-v1.5.1";
-const FILES = ["./", "index.html", "app.js", "styles.css", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const VERSION = "cogitator-v1.6.0";
+const FILES = ["./", "index.html", "app.js", "data.js", "styles.css", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

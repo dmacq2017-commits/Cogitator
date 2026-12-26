@@ -80,3 +80,34 @@ details summary { cursor: pointer; }
   border-radius: 14px 14px 0 0; white-space: pre-line; }
 .rulepop button { margin-top: 12px; width: 100%; }
 .removed { color: #f88; margin-top: 8px; }
+
+/* everything browser */
+a.card.row { display: block; color: inherit; text-decoration: none; }
+.kv { margin: 6px 0; }
+.kv.block > div:last-child { white-space: normal; margin-top: 2px; }
+.tblwrap { overflow-x: auto; }
+table.mini { border-collapse: collapse; margin: 4px 0; font-size: 14px; }
+table.mini th, table.mini td { border: 1px solid var(--line); padding: 3px 7px; text-align: center; }
+table.mini th { color: var(--muted); font-weight: 500; }
+.sub { margin: 4px 0 4px 8px; }
+.pagetext { white-space: normal; line-height: 1.45; font-size: 15px; }
+.pager { display: flex; gap: 8px; } .pager .btn { flex: 1; text-align: center; text-decoration: none; color: inherit; }
+.swatch { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: middle; border: 1px solid var(--line); }
+label.field { display: block; margin: 12px 0; } label.field > span { display: block; color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+label.field.sub { margin: 6px 0; }
+.arr { border-left: 2px solid var(--line); padding-left: 8px; }
+.arritem { background: var(--card); border-radius: 10px; padding: 6px 8px; margin: 6px 0; }
+.arrhead { display: flex; justify-content: space-between; align-items: center; }
+.obj .objrow { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+.obj .objkey { flex: 0 0 34%; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.obj .objrow > input, .obj .objrow > textarea, .obj .objrow > select, .obj .objrow > .arr, .obj .objrow > .obj { flex: 1; min-width: 0; }
+.mini-btn { border: 0; border-radius: 8px; padding: 8px 10px; background: var(--card2); color: var(--text); font: inherit; font-size: 14px; }
+input.bad { border-color: #d66 !important; }
+input[type=search], input[type=color], input[type=date] { width: 100%; font: inherit; padding: 12px; border-radius: 10px;
+  background: var(--card2); color: var(--text); border: 1px solid var(--line); box-sizing: border-box; margin: 6px 0; }
+input[type=color] { height: 48px; padding: 4px; }
+input[type=checkbox] { width: 24px; height: 24px; }
+.snip { font-size: 14px; margin-top: 4px; } mark { background: #6b5a1c; color: #fff; }
+#view a { color: var(--gold); }
+#view a.btn { color: var(--text); text-decoration: none; text-align: center; box-sizing: border-box; }
+#view a.card.row { color: inherit; }

@@ -1,4 +1,4 @@
-/* Cogitator phone app: game-day companion. Works offline; data stays on this phone. */
+/* Cogitator phone app: game-day companion and everything from the PC. Works offline. */
 "use strict";
 
 const KEY_PKG = "cog.pkg", KEY_GAME = "cog.game", KEY_HIST = "cog.history", KEY_BOARD = "cog.boards";
@@ -40,6 +40,7 @@ $("#file").addEventListener("change", async ev => {
   if (!f) return;
   try {
     const data = JSON.parse(await f.text());
+    if (data.format === "cogitator-mirror") return await importMirrorFile(data);
     if (data.format !== "cogitator-phone") throw new Error("That isn't a Cogitator phone file.");
     if (!Array.isArray(data.lists)) throw new Error("The file has no army lists.");
     pkg = data;
@@ -85,7 +86,7 @@ async function importFromHash() {
 }
 
 /* ------------------------------------------------------------------ routing */
-window.addEventListener("hashchange", async () => { if (await importFromHash()) render(); else render(); });
+window.addEventListener("hashchange", async () => { await importFromHash(); handleSyncHash(); render(); });
 $("#back").addEventListener("click", () => history.length > 1 ? history.back() : go("#/"));
 
 function header(title, back) {
@@ -99,6 +100,7 @@ function render() {
   window.scrollTo(0, 0);
   if (parts[0] === "list" && listById(parts[1])) return renderList(listById(parts[1]), parts[2] || "game");
   if (parts[0] === "history") return renderHistory();
+  if (parts[0] === "data") return renderData(parts.slice(1));
   return renderHome();
 }
 
@@ -108,7 +110,7 @@ function renderHome() {
   let h = "";
   if (!pkg) {
     h += `<div class="empty"><p><b>No army lists yet.</b></p><p>On your PC: Print &amp; Phone &rarr; Start Wi-Fi sync,
-      scan the QR code, tap Download. Then tap Import here and choose <i>cogitator-phone.json</i>.</p></div>`;
+      scan the QR code with this phone and tap <b>Sync with Cogitator app</b>.</p></div>`;
   }
   if (game && listById(game.listId)) {
     h += `<div class="card"><b>Game in progress</b><div class="muted">${esc(game.listName)} vs ${esc(game.opponent || "opponent")}
@@ -126,7 +128,8 @@ function renderHome() {
     }
     h += `<p class="muted">Lists from ${esc((pkg.exported_at || "").replace("T", " "))}. Import again after changing them on the PC.</p>`;
   }
-  h += `<button class="btn primary" onclick="pickFile()">Import from PC</button>
+  h += `<button class="btn primary" onclick="go('#/data')">Everything: rules, books, events, catalogue, painting</button>
+        <button class="btn" onclick="pickFile()">Import from PC (file)</button>
         <button class="btn" onclick="go('#/history')">Game history</button>`;
   view.innerHTML = h;
 }
@@ -705,4 +708,5 @@ async function askAI(l, b, st) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
-importFromHash().then(render);
+// data.js loads after this file, so start once every script has run
+window.addEventListener("DOMContentLoaded", () => importFromHash().then(() => { handleSyncHash(); render(); }));
